@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#050b14" />
+<title>СМЕНА 404 — проверь гостя, спаси отель</title>
+
+<link rel="preload" href="assets/bg-reception.jpg" as="image">
+<link rel="preload" href="assets/bg-restaurant.jpg" as="image">
+<link rel="preload" href="assets/bg-banquet.jpg" as="image">
+<link rel="preload" href="assets/bg-vault.jpg" as="image">
+
+<style>
+:root{
+  --bg:#050b14;
+  --panel:rgba(16,27,42,0.88);
+  --panel2:rgba(24,38,57,0.92);
+  --stroke:rgba(120,175,205,0.34);
+  --cream:#eef1e8;
+  --muted:#b7c7d1;
+  --lime:#d8fb71;
+  --gold:#ffd782;
+  --red:#ff8c82;
+  --blue:#92caff;
+  --base:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:#050b14}
+body{
+  margin:0;
+  min-height:100dvh;
+  width:100%;
+  overflow-x:hidden;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y manipulation;
+  background-color:var(--bg);
+  color:var(--cream);
+  font:var(--base)/1.5 'Segoe UI',system-ui,-apple-system,Arial,sans-serif;
+}
+#bg-layer{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  transition:background-image .35s ease-in-out;
+  pointer-events:none;
+}
+#bg-hold-indicator{
+  position:fixed;
+  right:calc(16px + env(safe-area-inset-right));
+  bottom:calc(16px + env(safe-area-inset-bottom));
+  z-index:40;
+  padding:6px 12px;
+  border-radius:999px;
+  background:rgba(5,15,28,0.82);
+  border:1px solid rgba(146,202,255,0.45);
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  backdrop-filter:blur(6px);
+  display:none;
+}
+button,input,a{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+button:disabled{cursor:default;opacity:.5}
+.wrap{
+  position:relative;
+  z-index:10;
+  max-width:1160px;
+  min-height:100dvh;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  padding:
+    calc(14px + env(safe-area-inset-top))
+    calc(18px + env(safe-area-inset-right))
+    calc(28px + env(safe-area-inset-bottom))
+    calc(18px + env(safe-area-inset-left));
+}
+main{flex:1 0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0 18px;border-bottom:1px solid var(--stroke)}
+.brand{display:flex;align-items:center;gap:12px}
+.brandmark{height:40px;width:40px;border:1px solid var(--lime);display:grid;place-items:center;border-radius:10px;font-weight:900;color:var(--lime);font-size:20px;background:rgba(5,15,28,0.72)}
+.brandtitle{font-weight:900;letter-spacing:.17em;font-size:18px}
+.brandcaption{color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.tinybtn{background:rgba(5,15,28,0.72);color:var(--muted);border:1px solid var(--stroke);border-radius:10px;padding:10px 14px;min-height:44px}
+.tinybtn:hover{color:var(--cream);border-color:#8a9ba4}
+.intro{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;padding-top:44px;align-items:center}
+.intro-copy{background:rgba(9,18,31,0.72);border:1px solid var(--stroke);border-radius:20px;padding:26px;backdrop-filter:blur(6px)}
+.eyebrow{color:var(--lime);font-size:12px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
+.massive{font-size:clamp(44px,8vw,92px);line-height:.97;letter-spacing:-.05em;font-weight:950;margin:12px 0 20px}
+.massive span{color:var(--lime)}
+.lede{color:#d5e0e6;font-size:17px;line-height:1.65;max-width:615px;margin:0 0 12px}
+.primary{display:inline-flex;gap:10px;align-items:center;justify-content:center;background:var(--lime);border:0;color:#18210b;padding:14px 22px;min-height:46px;border-radius:12px;font-weight:900;text-decoration:none;transition:transform .12s,filter .12s;margin-top:8px}
+.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.primary:disabled{background:#6d7962;color:#1e291c}
+.secondary{display:inline-flex;align-items:center;justify-content:center;background:rgba(38,52,70,0.9);color:var(--cream);border:1px solid #44566a;border-radius:12px;padding:12px 16px;min-height:46px;font-weight:750;text-decoration:none}
+.secondary:hover{border-color:var(--blue)}
+.heroart{min-height:420px;border:1px solid var(--stroke);border-radius:22px;background:rgba(12,24,38,0.68);backdrop-filter:blur(5px);position:relative;overflow:hidden;box-shadow:0 28px 80px rgba(0,0,0,0.45)}
+.artstars{position:absolute;inset:0;background-image:radial-gradient(#ffffff40 1px,transparent 1px);background-size:25px 25px;opacity:.22}
+.artwindow{position:absolute;inset:12% 20%;border:7px solid #6b7d88;border-radius:150px 150px 15px 15px;box-shadow:inset 0 0 0 5px #253749;background:linear-gradient(180deg,rgba(73,103,124,0.65) 0%,rgba(40,58,80,0.75) 70%,rgba(24,39,54,0.88) 70%)}
+.artwindow:after{content:"";position:absolute;height:100%;width:6px;left:50%;background:#506578}
+.artmoon{position:absolute;width:102px;height:102px;border-radius:100%;background:#d8fb71;top:24%;left:34%;box-shadow:0 0 70px #dcff8c88}
+.artdesk{position:absolute;bottom:0;left:-5%;width:110%;height:38%;background:linear-gradient(180deg,rgba(45,74,96,0.92),rgba(12,26,42,0.96));border-top:14px solid #8ea6aa}
+.artdesk:before{content:'RECEPTION / 404';position:absolute;top:36px;left:9%;font-family:monospace;letter-spacing:.17em;color:#cbf4ba;font-size:14px}
+.artbadge{position:absolute;right:20px;top:18px;background:var(--lime);color:#18210b;border-radius:8px;padding:9px 12px;font-size:11px;font-weight:900;letter-spacing:.1em;transform:rotate(5deg)}
+.artnote{position:absolute;bottom:22px;right:22px;transform:rotate(-7deg);padding:16px;background:#e8e4cf;color:#1c2730;box-shadow:2px 10px 0 rgba(0,0,0,0.3);border-radius:4px;font:13px/1.55 monospace}
+.hud{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0}
+.pill{padding:10px 14px;display:flex;align-items:center;gap:9px;background:rgba(16,28,43,0.86);border:1px solid var(--stroke);border-radius:11px;font-weight:750;backdrop-filter:blur(5px)}
+.pill .pillvalue{color:var(--lime);font-size:18px}
+.progress{height:7px;border-radius:9px;background:rgba(51,65,86,0.8);overflow:hidden;margin:0 0 18px}
+.progress .fill{height:100%;background:linear-gradient(90deg,#72b8ff,var(--lime));transition:width .3s}
+.upper{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:10px 0 14px;flex-wrap:wrap}
+.upper h1{font-size:clamp(24px,4vw,40px);line-height:1.12;margin:6px 0 6px}
+.sub{color:var(--muted);margin:2px 0;font-size:15px}
+.station{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:18px;align-items:start}
+.paper{padding:22px;border:1px solid var(--stroke);border-radius:19px;background:var(--panel);backdrop-filter:blur(7px);box-shadow:0 18px 50px rgba(0,0,0,0.35)}
+.paper h2{font-size:18px;margin:0 0 14px}
+.sticker{font:800 11px/1.4 monospace;letter-spacing:.16em;color:var(--lime)}
+.casefile{margin:14px 0 18px;background:rgba(17,28,41,0.88);border-left:3px solid #8dc3ea;padding:16px;border-radius:0 10px 10px 0;line-height:1.65}
+.document{display:grid;gap:6px;margin-top:10px;background:#eae7d8;color:#28313a;border-radius:8px;padding:15px 18px;border-top:8px solid #bbc2bd;box-shadow:4px 6px 0 rgba(0,0,0,0.28);transform:rotate(-.4deg)}
+.document .docheader{font-size:11px;font-weight:900;letter-spacing:.18em;color:#65727a;border-bottom:1px dashed #a7afa5;padding-bottom:8px;margin-bottom:4px}
+.document .line{display:flex;justify-content:space-between;gap:12px;font-size:13px}
+.document .line strong{text-align:right}
+.choice{display:flex;width:100%;text-align:left;gap:13px;align-items:flex-start;background:var(--panel2);border:1px solid #435067;padding:13px 15px;min-height:56px;margin-bottom:10px;border-radius:12px;color:#edf5f2;line-height:1.42;transition:background .12s,transform .12s}
+.choice:hover{background:#2c4054;transform:translateX(3px)}
+.key{flex-shrink:0;display:grid;place-items:center;width:31px;height:31px;border-radius:8px;background:#3d5260;color:var(--lime);font:900 17px monospace}
+.choice .chtext{padding-top:4px}
+.minor{font-size:13px;color:var(--muted)}
+.ghost{color:var(--lime);text-decoration:underline;text-underline-offset:4px;background:none;border:0;padding:6px 0;min-height:36px;font-weight:750;font-size:13px}
+.helper{padding-top:14px;border-top:1px solid var(--stroke);margin-top:18px}
+.hintbox{background:rgba(59,56,39,0.94);color:#f8eab8;border:1px solid #776445;border-radius:11px;padding:12px;margin-top:8px;font-size:14px}
+.feedback{padding:15px 17px;border-radius:12px;margin:14px 0 0;font-size:14px}
+.feedback.good{background:rgba(33,57,39,0.94);border:1px solid #659e6a;color:#d5fad7}
+.feedback.bad{background:rgba(61,39,43,0.94);border:1px solid #ad6266;color:#ffd3d2}
+.field{margin:9px 0 13px;display:block;color:#c9d2dc;font-size:14px}
+.field input{display:block;background:rgba(14,27,44,0.92);border:1px solid #54647b;border-radius:10px;width:100%;padding:14px;margin-top:6px;color:#fff;font-weight:800;font-size:20px}
+.sortitems{display:grid;gap:10px}
+.sortbtn{width:100%;display:flex;align-items:flex-start;gap:10px;text-align:left;border-radius:10px;border:1px solid #435067;background:var(--panel2);padding:12px;min-height:52px;color:var(--cream)}
+.sortbtn:hover{border-color:var(--lime)}
+.sortbtn[disabled]{opacity:.35}
+.ordered{color:var(--lime);background:rgba(23,47,43,0.92);padding:12px;border-radius:10px;min-height:48px;font-weight:800;margin:10px 0}
+.digits{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.digit{min-width:44px;padding:10px 8px;text-align:center;border:1px solid #516477;border-radius:11px;background:rgba(30,45,61,0.92);font:900 22px monospace;color:var(--lime)}
+.finish{max-width:760px;margin:24px auto 0;padding:30px;border-radius:22px;background:var(--panel);border:1px solid var(--stroke);backdrop-filter:blur(8px)}
+.finish h1{font-size:clamp(28px,5vw,48px);margin:6px 0}
+.finish h2{font-size:18px;margin:18px 0 6px;color:var(--lime)}
+.scorebig{font-size:clamp(42px,8vw,80px);font-weight:950;line-height:1;color:var(--lime);margin:16px 0}
+.conclusion{line-height:1.72;color:#d0dbe0}
+.minirow{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:18px 0}
+.kpi div{background:rgba(16,28,43,0.88);border:1px solid #3b4e60;border-radius:11px;padding:14px}
+.kpi .val{font-size:23px;font-weight:950;color:var(--lime);display:block}
+.kpi .cap{font-size:12px;color:var(--muted)}
+.fadein{animation:fadein .28s ease-out}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:820px){
+  .intro{grid-template-columns:1fr;padding-top:20px;gap:18px}
+  .intro-copy{padding:18px}
+  .heroart{min-height:240px;max-height:270px}
+  .station{grid-template-columns:1fr}
+  .wrap{padding:12px 12px 28px}
+  .paper{padding:18px 14px}
+  .finish{padding:20px 15px;margin-top:12px}
+  .pill{flex:1;justify-content:space-between;min-width:110px;padding:9px 10px}
+  .pill .pillvalue{font-size:17px}
+  .kpi{gap:8px}
+  .kpi div{padding:10px}
+  .kpi .val{font-size:19px}
+  .minirow .primary{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="bg-layer" style="background-image:url('assets/bg-reception.jpg')"></div>
+<div id="bg-hold-indicator">Сцена загружается…</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="brandmark">H</div>
+      <div>
+        <div class="brandtitle">HOTEL / 404</div>
+        <div class="brandcaption">Игра «Про-БГУТ: студент на час»</div>
+      </div>
+    </div>
+    <button id="reset" class="tinybtn" type="button" hidden>↺ Новая смена</button>
+  </header>
+
+  <main id="app" aria-live="polite"></main>
+</div>
+
+<script>
+'use strict';
+const scenarios=[
+{id:1,tag:'CHECK-IN',bg:'assets/bg-reception.jpg',title:'Пропавшая бронь',clock:'17:20',intro:'В отель приехала гостья. Она показывает письмо о бронировании, но в программе оно не отображается. Номер категорией выше свободен. На стойке очередь, гостья устала с дороги.',doc:[['ГОСТЬ','Лилия Миронова'],['ЗАЕЗД','Сегодня'],['СРОК','2 ночи'],['БРОНЬ','Подтверждение предъявлено'],['СИСТЕМА','Запись не найдена']],question:'Как поступишь?',type:'choice',options:[['1','Отправить гостью искать другой отель: брони в программе нет.'],['4','Предложить номер дороже, доплату возложить на гостью.'],['7','Извиниться, проверить подтверждение, оперативно найти решение без ухудшения условий и зафиксировать сбой.'],['9','Попросить подождать и переключиться на следующего гостя.']],answer:'7',hint:'Ищи решение, которое защищает ожидания гостя и одновременно позволяет проверить ошибку системы.',correct:'Ты восстановил(а) доверие ещё до заселения. В сервисе важно решать проблему, а не перекладывать её на гостя.',wrong:{'1':'Нельзя автоматически считать подтверждённую бронь недействительной из-за сбоя программы.','4':'Ошибка отеля не должна превращаться в неожиданные расходы гостя.','9':'Промедление без конкретных действий только усиливает конфликт.'},digit:'7',skill:'Бронирование и размещение'},
+{id:2,tag:'FOOD & SAFETY',bg:'assets/bg-restaurant.jpg',title:'Стоп, аллерген!',clock:'17:24',intro:'Участник фестиваля заказывает десерт и предупреждает о серьёзной аллергии на арахис. В электронном меню указан не весь состав. Посетитель очень торопится.',doc:[['ЗАКАЗ','Десерт «Шоколадный вечер»'],['ОТМЕТКА','Аллергия на арахис'],['КАРТА БЛЮДА','Неполный состав'],['КУХНЯ','Доступна для уточнения']],question:'Как безопасно поступишь?',type:'choice',options:[['5','Сказать, что десерт выглядит безопасно.'],['2','Уточнить состав и риск контакта с аллергеном у кухни; если безопасность не подтверждена, предложить проверенную альтернативу.'],['6','Предложить убрать арахис из готового десерта.'],['8','Не задерживать заказ и сразу отправить его на кухню.']],answer:'2',hint:'При аллергии недопустимы догадки. Важно подтвердить безопасность, включая перекрёстный контакт.',correct:'Верное решение: ты позаботился(ась) о безопасности гостя, а не только о скорости обслуживания.',wrong:{'5':'Внешний вид блюда не даёт информации об аллергенах.','6':'Удалить видимые орехи недостаточно: возможен контакт блюда с аллергеном.','8':'Скорость не может быть важнее безопасности.'},digit:'2',skill:'Ресторанный сервис и безопасность питания'},
+{id:3,tag:'EVENT OPS',bg:'assets/bg-banquet.jpg',title:'Бюджет на грани',clock:'17:28',intro:'Организатор фестиваля просит срочно подготовить кофе-брейк. Нужно обслужить всех гостей, не превышая бюджет. У тебя на столе стоимость комплектов и доставка.',doc:[['ГОСТЕЙ','27 человек'],['ОДИН КОМПЛЕКТ','на 8 человек'],['ЦЕНА КОМПЛЕКТА','44 руб.'],['ДОСТАВКА','35 руб. за весь заказ'],['БЮДЖЕТ','240 руб.']],question:'Введи три значения и подтверди заявку.',type:'calc',answer:['4','211','29'],digit:'9',hint:'Количество комплектов округляется вверх. Стоимость = комплекты × 44 + 35. Остаток = 240 − стоимость.',correct:'Заказ рассчитан: 4 комплекта, 211 руб. с доставкой, остаток 29 руб. Никто не останется без порции.',wrongText:'Проверь расчёт. Нельзя заказывать дробное число комплектов или оставлять гостей без порций.',skill:'Планирование мероприятий и экономика'},
+{id:4,tag:'DATA PROTECTION',bg:'assets/bg-reception.jpg',title:'Чужие глаза',clock:'17:33',intro:'Коллега просит переслать фотографию паспорта гостя в общий рабочий чат, чтобы быстрее найти его бронь. В чате есть сотрудники, которым эти сведения не нужны.',doc:[['ЗАПРОС','Фотография паспорта'],['КАНАЛ','Общий чат'],['УЧАСТНИКИ','Несколько отделов'],['ПОЛНОМОЧИЯ','Не подтверждены']],question:'Твоё решение?',type:'choice',options:[['1','Сбросить фото в чат: все коллеги работают в одном отеле.'],['3','Сделать открытую ссылку на фотографию.'],['5','Продиктовать документ по телефону неизвестному сотруднику.'],['8','Не пересылать данные в общий чат; проверить полномочия и использовать разрешённую защищённую систему.']],answer:'8',hint:'Не делись персональными данными с теми, кому они не нужны для выполнения работы.',correct:'Гость может доверять отелю: персональные данные не попали в общий чат.',wrong:{'1':'Даже коллегам нельзя открывать личные сведения без рабочей необходимости.','3':'Открытая ссылка повышает риск утечки данных.','5':'Неизвестный собеседник не подтвердил полномочия.'},digit:'8',skill:'Цифровой сервис и конфиденциальность'},
+{id:5,tag:'REPUTATION',bg:'assets/bg-vault.jpg',title:'Одна звезда',clock:'17:38',intro:'На страницу отеля пришёл публичный отзыв: «Ждал заселение 25 минут. Никто ничего не объяснил. Сервис ужасный». Другие гости уже читают комментарии.',doc:[['ПЛАТФОРМА','Отзывы гостей'],['ОЦЕНКА','★☆☆☆☆'],['ПРОБЛЕМА','Долгое заселение'],['ЦЕЛЬ','Восстановить доверие']],question:'Выбери лучший публичный ответ.',type:'choice',options:[['5','У нас всё правильно, вы преувеличиваете.'],['1','Спасибо за отзыв. Сожалеем о задержке и отсутствии информации. Проверим причину и предложим связаться с нами для решения вопроса.'],['6','Опубликовать данные брони гостя, доказывая, что он неправ.'],['3','Потребовать удалить отзыв в обмен на скидку.']],answer:'1',hint:'Сильный ответ признаёт неудобство, не спорит и предлагает конкретное продолжение разговора без раскрытия данных.',correct:'Ты ответил(а) спокойно и профессионально. Хорошая реакция на жалобу может вернуть доверие.',wrong:{'5':'Оборонительная реакция создаёт впечатление безразличия.','6':'Публикация данных гостя недопустима.','3':'Попытка обменять скидку на удаление отзыва подрывает доверие.'},digit:'1',skill:'Качество услуг и управление репутацией'},
+{id:6,tag:'FINAL RUSH',bg:'assets/bg-banquet.jpg',title:'90 секунд до приезда',clock:'17:42',intro:'Перед началом фестиваля одновременно случились четыре события. Расставь действия по срочности. Нажимай пункты один за другим — от первого до последнего.',doc:[['СИТУАЦИЯ','Ресепшен и холл'],['ВРЕМЯ','Перед открытием фестиваля'],['ПРАВИЛО','Сначала безопасность']],question:'Нажми действия в правильном порядке.',type:'sort',tasks:[['1','Выдать готовый ключ гостю, ожидающему у стойки.'],['2','Сфотографировать посетителя у ресепшена.'],['3','Оградить скользкий участок возле лифта и организовать уборку.'],['4','Расставить таблички в зале до начала мероприятия.']],answer:['3','1','4','2'],digit:'3',hint:'Сначала предотврати травму, затем помоги ожидающему гостю, затем заверши подготовку зала; фото не срочно.',correct:'Опасный участок устранён, гостю помогли, зал готов. Ты умеешь отличать срочное от второстепенного.',wrongText:'В приоритетах должна быть безопасность человека, затем базовый сервис, а не фотография.',skill:'Безопасность и управление задачами'}
+];
+
+const BG_MAP={
+  intro:'assets/bg-reception.jpg',
+  vault:'assets/bg-vault.jpg',
+  end:'assets/bg-vault.jpg'
+};
+
+const key='hotel404_v5_bg';
+function initial(){return{phase:'intro',index:0,score:0,rep:70,miss:0,completed:[],hints:{},attempts:{},feedback:null,order:[],inputs:['','',''],codeInput:'',endError:'',unlocked:false};}
+let state=initial();
+try{const old=JSON.parse(localStorage.getItem(key));if(old&&typeof old==='object'&&['intro','game','vault','end'].includes(old.phase))state={...initial(),...old}}catch(e){}
+
+const $=s=>document.querySelector(s);
+const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sceneTimer=null;
+let advanceTimer=null;
+let sceneToken=0;
+let advancing=false;
+
+function currentBg(){
+  if(state.phase==='game')return scenarios[state.index]?.bg||BG_MAP.intro;
+  return BG_MAP[state.phase]||BG_MAP.intro;
+}
+
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}
+function digits(){return state.completed.map(i=>scenarios[i].digit)}
+function hud(){return `<div class="hud"><div class="pill">✨ Репутация <span class="pillvalue">${state.rep}%</span></div><div class="pill">★ Баллы <span class="pillvalue">${state.score}/30</span></div><div class="pill">✓ Эпизоды <span class="pillvalue">${state.completed.length}/6</span></div></div><div class="progress"><div class="fill" style="width:${state.completed.length/6*100}%"></div></div>`}
+function docs(c){return `<div class="document"><div class="docheader">ОФИЦИАЛЬНОЕ ДЕЛО / HOTEL 404</div>${c.doc.map(d=>`<div class="line"><span>${escapeHtml(d[0])}</span><strong>${escapeHtml(d[1])}</strong></div>`).join('')}</div>`}
+function controls(c){
+  if(c.type==='choice')return `<div>${c.options.map(x=>`<button class="choice" data-action="answer" data-value="${x[0]}" ${advancing?'disabled':''}><span class="key">${x[0]}</span><span class="chtext">${escapeHtml(x[1])}</span></button>`).join('')}</div>`;
+  if(c.type==='calc')return `<div><label class="field">Сколько комплектов заказать? <input data-input="0" inputmode="numeric" type="number" min="0" max="50" placeholder="шт." value="${escapeHtml(state.inputs[0]||'')}" ${advancing?'disabled':''}></label><label class="field">Сумма с доставкой <input data-input="1" inputmode="numeric" type="number" min="0" placeholder="руб." value="${escapeHtml(state.inputs[1]||'')}" ${advancing?'disabled':''}></label><label class="field">Остаток бюджета <input data-input="2" inputmode="numeric" type="number" min="0" placeholder="руб." value="${escapeHtml(state.inputs[2]||'')}" ${advancing?'disabled':''}></label><button class="primary" data-action="calc" ${advancing?'disabled':''}>Подтвердить расчёт ↗</button></div>`;
+  const available=c.tasks.filter(t=>!state.order.includes(t[0]));
+  return `<div class="minor">Выбранная последовательность:</div><div class="ordered">${state.order.length?state.order.map(i=>'<span class="key" style="display:inline-grid;margin-right:6px">'+i+'</span>').join(''):'Нажми действие, которое нужно сделать первым'}</div><div class="sortitems">${available.map(t=>`<button class="sortbtn" data-action="sort" data-value="${t[0]}" ${advancing?'disabled':''}><span class="key">${t[0]}</span><span>${escapeHtml(t[1])}</span></button>`).join('')}</div><div class="minirow"><button class="secondary" data-action="undo" ${(state.order.length && !advancing)?'':'disabled'}>← Отменить</button><button class="primary" data-action="sort-check" ${(state.order.length===4 && !advancing)?'':'disabled'}>Проверить порядок</button></div>`;
+}
+function intro(){return `<section class="intro fadein"><div class="intro-copy"><div class="eyebrow">Симулятор профессии / 1 игрок</div><h1 class="massive">СМЕНА <span>404</span></h1><p class="lede">Ты выходишь на первую смену в отеле «КЛЮЧ» в Могилёве. Через несколько минут начнётся молодёжный фестиваль — и в системе одновременно возникнут шесть проблем.</p><p class="lede"><strong>Проверяй заявки. Принимай решения. Защищай гостей.</strong> Собери 6 цифр служебного кода и узнай, какой из тебя менеджер.</p><button class="primary" data-action="start">▶ НАЧАТЬ СМЕНУ</button></div><div class="heroart" role="img" aria-label="Стилизованная стойка регистрации отеля ночью"><div class="artstars"></div><div class="artwindow"><div class="artmoon"></div></div><div class="artdesk"></div><div class="artbadge">FIRST SHIFT</div><div class="artnote">CHECK-IN: ?<br>GUEST TRUST: 70%<br>KEY: _ _ _ _ _ _</div></div></section>`}
+function game(){const c=scenarios[state.index];return `<div class="fadein">${hud()}<div class="upper"><div><div class="eyebrow">Эпизод ${state.index+1} / 6 · ${c.tag} · ${c.clock}</div><h1>${c.title}</h1><p class="sub">${c.skill}</p></div><div class="pill">🔐 Ключ <span class="pillvalue">${digits().join('')} ${'_ '.repeat(6-state.completed.length)}</span></div></div><div class="station"><section class="paper"><div class="sticker">◉ ВХОДЯЩЕЕ УВЕДОМЛЕНИЕ</div><div class="casefile">${escapeHtml(c.intro)}</div><h2>Информация на экране</h2>${docs(c)}</section><section class="paper"><div class="sticker">ТВОЁ РЕШЕНИЕ</div><h2 style="margin-top:12px">${c.question}</h2>${controls(c)}${state.feedback?`<div class="feedback ${state.feedback.ok?'good':'bad'}"><strong>${state.feedback.ok?'✓ РЕШЕНО!':'⚠ ПРОВЕРЬ РЕШЕНИЕ'}</strong><div style="padding-top:5px">${escapeHtml(state.feedback.message)}</div>${state.feedback.ok?`<div style="margin-top:8px">Цифра кода: <strong>${c.digit}</strong> · +${state.feedback.points} очков</div>`:''}</div>`:''}<div class="helper"><button class="ghost" data-action="hint" ${(state.hints[c.id] || advancing)?'disabled':''}>${state.hints[c.id]?'✓ Подсказка использована':'? Нужна подсказка (−1 балл)'}</button>${state.hints[c.id]?`<div class="hintbox">${escapeHtml(c.hint)}</div>`:''}<p class="minor" style="margin-bottom:0">Ошибаться можно: игра объяснит причину. Следующий эпизод откроется автоматически.</p></div></section></div></div>`}
+function vault(){return `<section class="finish fadein"><div class="eyebrow">Финал смены / закрытый терминал</div><h1>Открыть сейф</h1><p class="conclusion">Все шесть ситуаций разрешены. Введи шестизначный код из заработанных цифр по порядку эпизодов. Он нужен, чтобы подтвердить завершение смены.</p>${hud()}<div class="digits">${digits().map(d=>`<span class="digit">${d}</span>`).join('')}</div><label class="field">Шестизначный код<input id="codeinput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="______" value="${escapeHtml(state.codeInput)}"></label>${state.endError?`<div class="feedback bad">${escapeHtml(state.endError)}</div>`:''}<div style="margin-top:17px"><button class="primary" data-action="vault">ОТКРЫТЬ СЕЙФ →</button></div><p class="minor">Никакого ведущего: игра уже проверила все ответы и подсчитала баллы.</p></section>`}
+function grade(){if(state.score>=27&&state.rep>=90)return ['ЛЕГЕНДА СЕРВИСА','Ты выдержал(а) смену почти без ошибок. Гости в безопасности, мероприятия под контролем.'];if(state.score>=21)return ['БУДУЩИЙ МЕНЕДЖЕР','Ты хорошо справился(ась) с ситуациями и умеешь принимать решения.'];if(state.score>=14)return ['ПЕРСПЕКТИВНЫЙ СТАЖЁР','В сложных ситуациях ты находишь решения. Чуть больше практики — и сервис будет ещё сильнее.'];return ['ПЕРВАЯ СМЕНА ПРОЙДЕНА','Ты дошёл(дошла) до конца. Ошибки подсказали, какие навыки развивать дальше.']}
+function final(){const [name,desc]=grade();return `<section class="finish fadein"><div class="eyebrow">Доступ открыт / смена завершена</div><h1>${name}</h1><p class="conclusion">${desc}</p><div class="scorebig">${state.score}<span style="color:#a8b6bb;font-size:.42em">/30</span></div><div class="kpi"><div><span class="val">${state.rep}%</span><span class="cap">Репутация</span></div><div><span class="val">${state.miss}</span><span class="cap">Попыток с ошибкой</span></div></div><h2>Специальность: Технология индустрии гостеприимства</h2><div class="minirow"><a href="https://nvhol.github.io/Pro-BGUT/testdrive.html" class="primary">ПЕРЕЙТИ НА ШАГ 3 →</a></div></section>`}
+
+function buildHtml(){
+  if(state.phase==='intro')return intro();
+  if(state.phase==='game')return game();
+  if(state.phase==='vault')return vault();
+  return final();
+}
+
+function render(delayBg=false,forceHold=false){
+  const app=$('#app');
+  const bgLayer=$('#bg-layer');
+  const hold=$('#bg-hold-indicator');
+  const nextBg=currentBg();
+  const prevBg=bgLayer.style.backgroundImage;
+  const bgChanged=!prevBg.includes(nextBg);
+
+  $('#reset').hidden=state.phase==='intro';
+  save();
+
+  clearTimeout(sceneTimer);
+  const token=++sceneToken;
+
+  if(delayBg && (bgChanged || forceHold)){
+    bgLayer.style.backgroundImage=`url('${nextBg}')`;
+    app.innerHTML='';
+    hold.style.display='block';
+    sceneTimer=setTimeout(()=>{
+      if(token!==sceneToken)return;
+      hold.style.display='none';
+      app.innerHTML=buildHtml();
+      window.scrollTo(0,0);
+    },1000);
+  }else{
+    hold.style.display='none';
+    bgLayer.style.backgroundImage=`url('${nextBg}')`;
+    app.innerHTML=buildHtml();
+  }
+}
+
+function scheduleNextEpisode(){
+  if(advancing)return;
+  advancing=true;
+  clearTimeout(advanceTimer);
+  advanceTimer=setTimeout(()=>{
+    advancing=false;
+    state.feedback=null;
+    state.order=[];
+    state.inputs=['','',''];
+    if(state.index>=5)state.phase='vault';
+    else state.index++;
+    render(true);
+  },500);
+}
+
+function wrong(message){const id=scenarios[state.index].id;state.attempts[id]=(state.attempts[id]||0)+1;state.miss++;state.rep=Math.max(0,state.rep-6);state.feedback={ok:false,message};render(false)}
+function success(){const c=scenarios[state.index];const pts=Math.max(1,5-2*(state.attempts[c.id]||0)-(state.hints[c.id]?1:0));state.score+=pts;state.rep=Math.min(100,state.rep+5);state.completed.push(state.index);state.feedback={ok:true,message:c.correct,points:pts};render(false);scheduleNextEpisode()}
+function attempt(value){if(state.feedback?.ok||advancing)return;const c=scenarios[state.index];if(value===c.answer)success();else wrong(c.wrong[value]||'Это решение может навредить гостю. Попробуй другой подход.')}
+function sortcheck(){if(state.feedback?.ok||advancing)return;const c=scenarios[state.index];if(state.order.length!==4)return;if(JSON.stringify(state.order)===JSON.stringify(c.answer))success();else{state.order=[];wrong(c.wrongText)}}
+function calc(){if(state.feedback?.ok||advancing)return;const c=scenarios[state.index];const v=state.inputs.map(x=>String(x).trim());if(v.every((x,i)=>x===c.answer[i]))success();else wrong(c.wrongText)}
+
+$('#app').addEventListener('input',e=>{if(e.target.matches('[data-input]'))state.inputs[Number(e.target.dataset.input)]=e.target.value;if(e.target.id==='codeinput')state.codeInput=e.target.value.replace(/\D/g,'').slice(0,6);save()});
+$('#app').addEventListener('click',e=>{const btn=e.target.closest('button[data-action]');if(!btn)return;const a=btn.dataset.action;const v=btn.dataset.value;
+if(a==='start'){clearTimeout(advanceTimer);advancing=false;state={...initial(),phase:'game'};render(true,true)}
+else if(a==='answer'){attempt(v)}
+else if(a==='calc'){calc()}
+else if(a==='sort'){if(!advancing && !state.order.includes(v)){state.order.push(v);render(false)}}
+else if(a==='sort-check'){sortcheck()}
+else if(a==='undo'){if(!advancing){state.order.pop();render(false)}}
+else if(a==='hint'){const c=scenarios[state.index];if(!advancing && !state.hints[c.id]){state.hints[c.id]=true;state.rep=Math.max(0,state.rep-2);render(false)}}
+else if(a==='vault'){if(state.codeInput===scenarios.map(x=>x.digit).join('')){state.phase='end';state.endError='';render(true)}else{state.endError='Код не совпал. Сверь все шесть цифр на экране и попробуй ещё раз.';render(false)}}});
+$('#reset').addEventListener('click',()=>{if(confirm('Начать новую смену? Текущий прогресс будет сброшен.')){clearTimeout(advanceTimer);advancing=false;state=initial();render(true,true)}});
+
+render(false);
+</script>
+</body>
+</html>
