@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#050b14" />
-<title>СМЕНА 404 — проверь гостя, спаси отель</title>
+<title>ProБГУТ: Студент на час — ТИГ</title>
 
 <link rel="preload" href="assets/bg-reception.jpg" as="image">
 <link rel="preload" href="assets/bg-restaurant.jpg" as="image">
@@ -85,15 +85,15 @@ button:disabled{cursor:default;opacity:.5}
 }
 main{flex:1 0 auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0 18px;border-bottom:1px solid var(--stroke)}
-.brand{display:flex;align-items:center;gap:12px}
-.brandmark{height:40px;width:40px;border:1px solid var(--lime);display:grid;place-items:center;border-radius:10px;font-weight:900;color:var(--lime);font-size:20px;background:rgba(5,15,28,0.72)}
-.brandtitle{font-weight:900;letter-spacing:.17em;font-size:18px}
-.brandcaption{color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
-.tinybtn{background:rgba(5,15,28,0.72);color:var(--muted);border:1px solid var(--stroke);border-radius:10px;padding:10px 14px;min-height:44px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brandmark{height:40px;width:40px;flex-shrink:0;border:1px solid var(--lime);display:grid;place-items:center;border-radius:10px;font-weight:900;color:var(--lime);font-size:20px;background:rgba(5,15,28,0.78)}
+.brandtitle{font-weight:900;letter-spacing:.17em;font-size:18px;text-shadow:0 2px 8px rgba(0,0,0,0.75)}
+.brandcaption{color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,0.8)}
+.tinybtn{background:rgba(5,15,28,0.82);color:var(--muted);border:1px solid var(--stroke);border-radius:10px;padding:10px 14px;min-height:44px;white-space:nowrap;flex-shrink:0}
 .tinybtn:hover{color:var(--cream);border-color:#8a9ba4}
 .intro{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;padding-top:44px;align-items:center}
-.intro-copy{background:rgba(9,18,31,0.72);border:1px solid var(--stroke);border-radius:20px;padding:26px;backdrop-filter:blur(6px)}
-.eyebrow{color:var(--lime);font-size:12px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
+.intro-copy{background:rgba(9,18,31,0.78);border:1px solid var(--stroke);border-radius:20px;padding:26px;backdrop-filter:blur(6px)}
+.eyebrow{color:var(--lime);font-size:12px;font-weight:800;letter-spacing:.19em;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,0.85)}
 .massive{font-size:clamp(44px,8vw,92px);line-height:.97;letter-spacing:-.05em;font-weight:950;margin:12px 0 20px}
 .massive span{color:var(--lime)}
 .lede{color:#d5e0e6;font-size:17px;line-height:1.65;max-width:615px;margin:0 0 12px}
@@ -112,13 +112,14 @@ main{flex:1 0 auto}
 .artbadge{position:absolute;right:20px;top:18px;background:var(--lime);color:#18210b;border-radius:8px;padding:9px 12px;font-size:11px;font-weight:900;letter-spacing:.1em;transform:rotate(5deg)}
 .artnote{position:absolute;bottom:22px;right:22px;transform:rotate(-7deg);padding:16px;background:#e8e4cf;color:#1c2730;box-shadow:2px 10px 0 rgba(0,0,0,0.3);border-radius:4px;font:13px/1.55 monospace}
 .hud{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0}
-.pill{padding:10px 14px;display:flex;align-items:center;gap:9px;background:rgba(16,28,43,0.86);border:1px solid var(--stroke);border-radius:11px;font-weight:750;backdrop-filter:blur(5px)}
+.pill{padding:10px 14px;display:flex;align-items:center;gap:9px;background:rgba(16,28,43,0.88);border:1px solid var(--stroke);border-radius:11px;font-weight:750;backdrop-filter:blur(5px)}
 .pill .pillvalue{color:var(--lime);font-size:18px}
-.progress{height:7px;border-radius:9px;background:rgba(51,65,86,0.8);overflow:hidden;margin:0 0 18px}
+.progress{height:7px;border-radius:9px;background:rgba(51,65,86,0.82);overflow:hidden;margin:0 0 18px}
 .progress .fill{height:100%;background:linear-gradient(90deg,#72b8ff,var(--lime));transition:width .3s}
 .upper{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:10px 0 14px;flex-wrap:wrap}
-.upper h1{font-size:clamp(24px,4vw,40px);line-height:1.12;margin:6px 0 6px}
-.sub{color:var(--muted);margin:2px 0;font-size:15px}
+.upper-meta{min-width:0;flex:1 1 auto}
+.upper h1{font-size:clamp(24px,4vw,40px);line-height:1.12;margin:6px 0 6px;text-shadow:0 2px 10px rgba(0,0,0,0.8)}
+.sub{color:var(--muted);margin:2px 0;font-size:15px;text-shadow:0 1px 6px rgba(0,0,0,0.85)}
 .station{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:18px;align-items:start}
 .paper{padding:22px;border:1px solid var(--stroke);border-radius:19px;background:var(--panel);backdrop-filter:blur(7px);box-shadow:0 18px 50px rgba(0,0,0,0.35)}
 .paper h2{font-size:18px;margin:0 0 14px}
@@ -161,18 +162,54 @@ main{flex:1 0 auto}
 .fadein{animation:fadein .28s ease-out}
 @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:820px){
-  .intro{grid-template-columns:1fr;padding-top:20px;gap:18px}
-  .intro-copy{padding:18px}
-  .heroart{min-height:240px;max-height:270px}
-  .station{grid-template-columns:1fr}
-  .wrap{padding:12px 12px 28px}
-  .paper{padding:18px 14px}
-  .finish{padding:20px 15px;margin-top:12px}
-  .pill{flex:1;justify-content:space-between;min-width:110px;padding:9px 10px}
-  .pill .pillvalue{font-size:17px}
-  .kpi{gap:8px}
-  .kpi div{padding:10px}
-  .kpi .val{font-size:19px}
+  body{font-size:14px}
+  .top{gap:8px;padding:6px 0 10px;background:rgba(5,11,20,0.68);backdrop-filter:blur(6px);border-radius:12px;padding-inline:10px}
+  .brand{gap:8px}
+  .brandmark{height:32px;width:32px;font-size:16px;border-radius:8px}
+  .brandtitle{font-size:14px;letter-spacing:.12em}
+  .brandcaption{font-size:9px;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tinybtn{padding:6px 10px;min-height:34px;font-size:12px;border-radius:8px}
+  .intro{grid-template-columns:1fr;padding-top:16px;gap:14px}
+  .intro-copy{padding:16px}
+  .lede{font-size:14px;line-height:1.55}
+  .massive{font-size:clamp(38px,11vw,56px);margin:8px 0 14px}
+  .heroart{min-height:210px;max-height:240px}
+  .hud{gap:8px;margin:10px 0}
+  .pill{flex:1 1 auto;justify-content:space-between;min-width:105px;padding:7px 10px;font-size:12px;border-radius:9px}
+  .pill .pillvalue{font-size:14px}
+  .progress{height:5px;margin:0 0 12px}
+  .upper{
+    flex-direction:column;
+    gap:8px;
+    margin:0 0 12px;
+    padding:10px 12px;
+    background:rgba(5,11,20,0.74);
+    border:1px solid var(--stroke);
+    border-radius:14px;
+    backdrop-filter:blur(6px);
+  }
+  .upper .eyebrow{font-size:10px;letter-spacing:.12em}
+  .upper h1{font-size:21px;line-height:1.18;margin:3px 0 4px}
+  .sub{font-size:12px;line-height:1.35}
+  .station{grid-template-columns:1fr;gap:12px}
+  .wrap{padding:10px 10px 24px}
+  .paper{padding:14px 12px;border-radius:15px;background:rgba(12,22,35,0.92)}
+  .paper h2{font-size:15px;margin:0 0 10px}
+  .casefile{padding:12px;margin:10px 0 12px;font-size:13px;line-height:1.55}
+  .choice{padding:10px 12px;min-height:46px;font-size:13px;gap:10px;margin-bottom:8px}
+  .key{width:26px;height:26px;font-size:14px}
+  .feedback{padding:11px 13px;font-size:12.5px}
+  .helper{margin-top:12px;padding-top:10px}
+  .hintbox,.minor{font-size:12px}
+  .finish{padding:18px 14px;margin-top:8px;border-radius:16px;background:rgba(12,22,35,0.93)}
+  .finish h1{font-size:24px}
+  .finish h2{font-size:15px}
+  .scorebig{font-size:42px;margin:10px 0}
+  .conclusion{font-size:13.5px;line-height:1.58}
+  .kpi{gap:8px;margin:12px 0}
+  .kpi div{padding:9px}
+  .kpi .val{font-size:17px}
+  .kpi .cap{font-size:11px}
   .minirow .primary{width:100%}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -214,7 +251,7 @@ const BG_MAP={
   end:'assets/bg-vault.jpg'
 };
 
-const key='hotel404_v5_bg';
+const key='hotel404_v6_bg';
 function initial(){return{phase:'intro',index:0,score:0,rep:70,miss:0,completed:[],hints:{},attempts:{},feedback:null,order:[],inputs:['','',''],codeInput:'',endError:'',unlocked:false};}
 let state=initial();
 try{const old=JSON.parse(localStorage.getItem(key));if(old&&typeof old==='object'&&['intro','game','vault','end'].includes(old.phase))state={...initial(),...old}}catch(e){}
@@ -242,10 +279,10 @@ function controls(c){
   return `<div class="minor">Выбранная последовательность:</div><div class="ordered">${state.order.length?state.order.map(i=>'<span class="key" style="display:inline-grid;margin-right:6px">'+i+'</span>').join(''):'Нажми действие, которое нужно сделать первым'}</div><div class="sortitems">${available.map(t=>`<button class="sortbtn" data-action="sort" data-value="${t[0]}" ${advancing?'disabled':''}><span class="key">${t[0]}</span><span>${escapeHtml(t[1])}</span></button>`).join('')}</div><div class="minirow"><button class="secondary" data-action="undo" ${(state.order.length && !advancing)?'':'disabled'}>← Отменить</button><button class="primary" data-action="sort-check" ${(state.order.length===4 && !advancing)?'':'disabled'}>Проверить порядок</button></div>`;
 }
 function intro(){return `<section class="intro fadein"><div class="intro-copy"><div class="eyebrow">Симулятор профессии / 1 игрок</div><h1 class="massive">СМЕНА <span>404</span></h1><p class="lede">Ты выходишь на первую смену в отеле «КЛЮЧ» в Могилёве. Через несколько минут начнётся молодёжный фестиваль — и в системе одновременно возникнут шесть проблем.</p><p class="lede"><strong>Проверяй заявки. Принимай решения. Защищай гостей.</strong> Собери 6 цифр служебного кода и узнай, какой из тебя менеджер.</p><button class="primary" data-action="start">▶ НАЧАТЬ СМЕНУ</button></div><div class="heroart" role="img" aria-label="Стилизованная стойка регистрации отеля ночью"><div class="artstars"></div><div class="artwindow"><div class="artmoon"></div></div><div class="artdesk"></div><div class="artbadge">FIRST SHIFT</div><div class="artnote">CHECK-IN: ?<br>GUEST TRUST: 70%<br>KEY: _ _ _ _ _ _</div></div></section>`}
-function game(){const c=scenarios[state.index];return `<div class="fadein">${hud()}<div class="upper"><div><div class="eyebrow">Эпизод ${state.index+1} / 6 · ${c.tag} · ${c.clock}</div><h1>${c.title}</h1><p class="sub">${c.skill}</p></div><div class="pill">🔐 Ключ <span class="pillvalue">${digits().join('')} ${'_ '.repeat(6-state.completed.length)}</span></div></div><div class="station"><section class="paper"><div class="sticker">◉ ВХОДЯЩЕЕ УВЕДОМЛЕНИЕ</div><div class="casefile">${escapeHtml(c.intro)}</div><h2>Информация на экране</h2>${docs(c)}</section><section class="paper"><div class="sticker">ТВОЁ РЕШЕНИЕ</div><h2 style="margin-top:12px">${c.question}</h2>${controls(c)}${state.feedback?`<div class="feedback ${state.feedback.ok?'good':'bad'}"><strong>${state.feedback.ok?'✓ РЕШЕНО!':'⚠ ПРОВЕРЬ РЕШЕНИЕ'}</strong><div style="padding-top:5px">${escapeHtml(state.feedback.message)}</div>${state.feedback.ok?`<div style="margin-top:8px">Цифра кода: <strong>${c.digit}</strong> · +${state.feedback.points} очков</div>`:''}</div>`:''}<div class="helper"><button class="ghost" data-action="hint" ${(state.hints[c.id] || advancing)?'disabled':''}>${state.hints[c.id]?'✓ Подсказка использована':'? Нужна подсказка (−1 балл)'}</button>${state.hints[c.id]?`<div class="hintbox">${escapeHtml(c.hint)}</div>`:''}<p class="minor" style="margin-bottom:0">Ошибаться можно: игра объяснит причину. Следующий эпизод откроется автоматически.</p></div></section></div></div>`}
+function game(){const c=scenarios[state.index];return `<div class="fadein">${hud()}<div class="upper"><div class="upper-meta"><div class="eyebrow">Эпизод ${state.index+1} / 6 · ${c.tag} · ${c.clock}</div><h1>${c.title}</h1><p class="sub">${c.skill}</p></div><div class="pill">🔐 Ключ <span class="pillvalue">${digits().join('')} ${'_ '.repeat(6-state.completed.length)}</span></div></div><div class="station"><section class="paper"><div class="sticker">◉ ВХОДЯЩЕЕ УВЕДОМЛЕНИЕ</div><div class="casefile">${escapeHtml(c.intro)}</div><h2>Информация на экране</h2>${docs(c)}</section><section class="paper"><div class="sticker">ТВОЁ РЕШЕНИЕ</div><h2 style="margin-top:12px">${c.question}</h2>${controls(c)}${state.feedback?`<div class="feedback ${state.feedback.ok?'good':'bad'}"><strong>${state.feedback.ok?'✓ РЕШЕНО!':'⚠ ПРОВЕРЬ РЕШЕНИЕ'}</strong><div style="padding-top:5px">${escapeHtml(state.feedback.message)}</div>${state.feedback.ok?`<div style="margin-top:8px">Цифра кода: <strong>${c.digit}</strong> · +${state.feedback.points} очков</div>`:''}</div>`:''}<div class="helper"><button class="ghost" data-action="hint" ${(state.hints[c.id] || advancing)?'disabled':''}>${state.hints[c.id]?'✓ Подсказка использована':'? Нужна подсказка (−1 балл)'}</button>${state.hints[c.id]?`<div class="hintbox">${escapeHtml(c.hint)}</div>`:''}<p class="minor" style="margin-bottom:0">Ошибаться можно: игра объяснит причину. Следующий эпизод откроется автоматически.</p></div></section></div></div>`}
 function vault(){return `<section class="finish fadein"><div class="eyebrow">Финал смены / закрытый терминал</div><h1>Открыть сейф</h1><p class="conclusion">Все шесть ситуаций разрешены. Введи шестизначный код из заработанных цифр по порядку эпизодов. Он нужен, чтобы подтвердить завершение смены.</p>${hud()}<div class="digits">${digits().map(d=>`<span class="digit">${d}</span>`).join('')}</div><label class="field">Шестизначный код<input id="codeinput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="______" value="${escapeHtml(state.codeInput)}"></label>${state.endError?`<div class="feedback bad">${escapeHtml(state.endError)}</div>`:''}<div style="margin-top:17px"><button class="primary" data-action="vault">ОТКРЫТЬ СЕЙФ →</button></div><p class="minor">Никакого ведущего: игра уже проверила все ответы и подсчитала баллы.</p></section>`}
 function grade(){if(state.score>=27&&state.rep>=90)return ['ЛЕГЕНДА СЕРВИСА','Ты выдержал(а) смену почти без ошибок. Гости в безопасности, мероприятия под контролем.'];if(state.score>=21)return ['БУДУЩИЙ МЕНЕДЖЕР','Ты хорошо справился(ась) с ситуациями и умеешь принимать решения.'];if(state.score>=14)return ['ПЕРСПЕКТИВНЫЙ СТАЖЁР','В сложных ситуациях ты находишь решения. Чуть больше практики — и сервис будет ещё сильнее.'];return ['ПЕРВАЯ СМЕНА ПРОЙДЕНА','Ты дошёл(дошла) до конца. Ошибки подсказали, какие навыки развивать дальше.']}
-function final(){const [name,desc]=grade();return `<section class="finish fadein"><div class="eyebrow">Доступ открыт / смена завершена</div><h1>${name}</h1><p class="conclusion">${desc}</p><div class="scorebig">${state.score}<span style="color:#a8b6bb;font-size:.42em">/30</span></div><div class="kpi"><div><span class="val">${state.rep}%</span><span class="cap">Репутация</span></div><div><span class="val">${state.miss}</span><span class="cap">Попыток с ошибкой</span></div></div><h2>Специальность: Технология индустрии гостеприимства</h2><div class="minirow"><a href="https://nvhol.github.io/Pro-BGUT/testdrive.html" class="primary">ПЕРЕЙТИ НА ШАГ 3 →</a></div></section>`}
+function final(){const [name,desc]=grade();return `<section class="finish fadein"><div class="eyebrow">Доступ открыт / смена завершена</div><h1>${name}</h1><p class="conclusion">${desc}</p><div class="scorebig">${state.score}<span style="color:#a8b6bb;font-size:.42em">/30</span></div><div class="kpi"><div><span class="val">${state.rep}%</span><span class="cap">Репутация</span></div><div><span class="val">${state.miss}</span><span class="cap">Попыток с ошибкой</span></div></div><h2>Специальность: Технология индустрии гостеприимства</h2><p class="conclusion">Ты познакомился(ась) с реальными задачами специалиста по <strong>технологиям индустрии гостеприимства</strong>: от ресепшена и ресторанного обслуживания до организации мероприятий и безопасности гостей.</p><div class="minirow"><a href="https://nvhol.github.io/Pro-BGUT/testdrive.html" class="primary">ПЕРЕЙТИ НА ШАГ 3 →</a></div></section>`}
 
 function buildHtml(){
   if(state.phase==='intro')return intro();
